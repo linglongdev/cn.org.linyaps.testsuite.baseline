@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+set -eu
+
+APP_LIB="${LINGLONG_APP_DIR:-/opt/apps/cn.org.linyaps.testsuite.baseline/files}/lib/linyaps-baseline"
+if [ ! -d "$APP_LIB" ]; then
+    SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+    if [ -d "$SCRIPT_DIR/../lib/linyaps-baseline" ]; then
+        APP_LIB="$(CDPATH= cd -- "$SCRIPT_DIR/../lib/linyaps-baseline" && pwd)"
+    else
+        APP_LIB="$(CDPATH= cd -- "$SCRIPT_DIR/../src" && pwd)"
+    fi
+fi
+
+PYTHONPATH="$APP_LIB${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m linyaps_baseline "$@"
