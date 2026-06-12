@@ -1,0 +1,20 @@
+version: "1"
+
+package:
+  id: cn.org.linyaps.testsuite.baseline
+  name: Linyaps Baseline Test Suite
+  version: 0.1.0.0
+  kind: app
+  description: |
+    Baseline checks for filesystem, permissions, commands, timezone, and mounts
+    inside a Linyaps container environment.
+
+command: [linyaps-baseline]
+
+base: org.deepin.base/25.2.2
+
+build: |
+  install -dm755 ${PREFIX}/bin
+  install -dm755 ${PREFIX}/lib/linyaps-baseline/linyaps_baseline
+  install -Dm755 bin/linyaps-baseline ${PREFIX}/bin/linyaps-baseline
+  install -Dm644 src/linyaps_baseline/*.py ${PREFIX}/lib/linyaps-baseline/linyaps_baseline/
